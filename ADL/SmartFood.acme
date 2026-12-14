@@ -1,0 +1,14 @@
+// Listing 1 - Smart Food Ordering & Tracking System in Acme
+// Owner: Zeyad Mohamed Samir   Reviewer: Ahmed Emam Mohamed Gad   (task 2.7)
+// Report section: III.A.3.3   Syntax reference: Week 9 lecture, Acme examples
+// Depends on: decision D-03 approved (Acme) and catalog v1.0 frozen
+//
+// TODO (use ONLY names from PROJECT/Architecture_Catalog.md):
+//   1. Global types: Property Types, Connector Types with Roles (e.g. event/pub-sub, call)
+//   2. System SmartFood = { ... }
+//        - Components with Ports
+//        - Connectors with Roles (the event broker is a connector, see D-04)
+//        - Attachments (port to role): the configuration
+//   3. Properties that link to NFR IDs, only for approved NFRs
+//
+// If D-03 picks another ADL, rename this file and tell Myriam.
