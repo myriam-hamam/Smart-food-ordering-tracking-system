@@ -20,5 +20,5 @@ IEEE format (from the template):
 
 | Source | Used for (section) | Verified | Added by |
 |---|---|---|---|
-| R. N. Taylor, N. Medvidovic, E. M. Dashofy, *Software Architecture: Foundations, Theory, and Practice*, Wiley, 2008 (basis of the Week 9 lecture slides) | III.A.3 (ADL), IV | [ ] | – |
+| **[1]** R. N. Taylor, N. Medvidovic, and E. M. Dashofy, *Software Architecture: Foundations, Theory, and Practice*. Hoboken, NJ, USA: Wiley, 2008. (Basis of the Week 9 slides.) **Already cited as [1] in III.A.2**, so keep it as [1]. | III.A.2 (event-based / publish-subscribe style), III.A.3 (ADL) | [ ] | Myriam |
 | | | | |

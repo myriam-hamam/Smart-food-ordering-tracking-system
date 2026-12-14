@@ -1,0 +1,13 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+# Office temp/lock files
+~$*
+.~lock.*#
+*.tmp
+# Python
+__pycache__/
+*.pyc

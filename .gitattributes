@@ -1,0 +1,14 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.acme text eol=lf
+# Diagram files cannot be merged automatically: a conflict is always raised
+*.archimate -merge
+*.drawio -merge
+*.puml -merge
+# Binary
+*.png binary
+*.pdf binary
+*.docx binary -merge
+*.pptx binary -merge
+*.zip binary

@@ -19,14 +19,14 @@ Shares are estimates (Myriam 47, Zeyad 46, Ahmed 44 effort units). They include 
 
 | Stage | Owner | What happens | Done when |
 |---|---|---|---|
-| 1 | Myriam | Architecture foundation: decisions, catalog, repo setup | Decisions D-01–D-08 decided, catalog v1.0 frozen, team notified |
+| 1 | Myriam | Architecture foundation: decisions, catalog, Fig. 2 + III.A.2 (moved here by D-08), repo setup | Decisions D-01–D-08 decided, catalog v1.0 frozen, team notified |
 | 2 | Zeyad | Objective, requirements, Fig. 1, ADL, Fig. 7 | His rows are Completed and his report sections are written |
 | 3 | Ahmed | Figs. 3–6, references, formatting pass | His rows are Completed and his report sections are written |
-| 4 | Myriam | Fig. 2, Abstract, final assembly, consistency review, presentation | Every row below is Completed |
+| 4 | Myriam | Abstract, Section V, final assembly, consistency review, presentation | Every row below is Completed |
 
 **Handover:** at the end of your stage, set your rows to Completed, push, and post a short message in the group (what is done, what is still open, anything the next person must know). Myriam approves before the next stage starts.
 
-**Allowed early work:** Zeyad may start the FRs before the decisions are final. Ahmed may collect references at any time. Myriam may start Fig. 2 once Fig. 1 is pushed. Nobody edits another member's files without asking.
+**Allowed early work:** Zeyad may start the FRs before the decisions are final. Ahmed may collect references at any time. Fig. 2 is already done (D-08), so Fig. 1 should be its tier-level abstraction using the same component names. Nobody edits another member's files without asking.
 
 ## Task list
 
@@ -36,10 +36,10 @@ Locations: `R` = `REPORT/Final_Report.docx` (section named in brackets).
 
 | # | Deliverable | Location | Depends on | Status |
 |---|---|---|---|---|
-| 1.1 | Create GitHub repo, push this structure, add Zeyad and Ahmed as collaborators | GitHub | – | Not Started |
-| 1.2 | Decide D-01 to D-08 and the open questions | `PROJECT/Architecture_Decisions.md` | – | Not Started |
-| 1.3 | Fill and freeze the Architecture Catalog (v1.0) | `PROJECT/Architecture_Catalog.md` | 1.2 | Not Started |
-| 1.4 | Title block: names, IDs, submission date | R [Title block] | – | Not Started |
+| 1.1 | Create GitHub repo, push this structure, add Zeyad and Ahmed as collaborators | GitHub | – | Completed |
+| 1.2 | Decide D-01 to D-08 and the open questions | `PROJECT/Architecture_Decisions.md` | – | In Review |
+| 1.3 | Fill and freeze the Architecture Catalog (v1.0) | `PROJECT/Architecture_Catalog.md` | 1.2 | In Review |
+| 1.4 | Title block: names, IDs, submission date | R [Title block] | – | In Progress (submission date missing) |
 
 ### Stage 2 – Zeyad
 
@@ -71,9 +71,9 @@ Locations: `R` = `REPORT/Final_Report.docx` (section named in brackets).
 
 | # | Deliverable | Location | Depends on | Status |
 |---|---|---|---|---|
-| 4.1 | III.A.2 Specialized pattern (Event-Driven Architecture) incl. comparison with the second pattern + **Fig. 2** (ArchiMate) | `DIAGRAMS/Fig2_Specialized_Architecture/` + R [III.A.2] | 1.2 (D-02), 2.4 | Not Started |
+| 4.1 | III.A.2 Specialized pattern (Event-Driven Architecture) incl. comparison with the second pattern + **Fig. 2** (ArchiMate) | `DIAGRAMS/Fig2_Specialized_Architecture/` + R [III.A.2] | 1.2 (D-02) | In Review |
 | 4.2 | Abstract (100–250 words) + Index Terms | R [Abstract] | 4.1, all views | Not Started |
-| 4.3 | IV intro + V. Documentation and Report Quality | R [IV], R [V] | 4.1 | Not Started |
+| 4.3 | IV intro + V. Documentation and Report Quality | R [IV], R [V] | 4.1 | In Progress (IV intro done, V after the views) |
 | 4.4 | Consistency review (checklist below) and final report assembly | R (whole file) | 3.6, 4.1–4.3 | Not Started |
 | 4.5 | Assemble the PowerPoint deck + rehearsal | `PRESENTATION/Slides/` | 2.9, 3.7, 4.1 | Not Started |
 | 4.6 | Evaluation paper, printing, discussion logistics | `PRESENTATION/Discussion_Checklist.md` | 4.4, 4.5 | Not Started |
