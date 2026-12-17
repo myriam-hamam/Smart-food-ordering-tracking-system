@@ -1,0 +1,79 @@
+@startuml Fig1_Fundamental_Architecture
+!include <archimate/Archimate>
+skinparam defaultTextAlignment center
+skinparam shadowing false
+skinparam nodesep 40
+skinparam ranksep 55
+
+' ---------- Users (business layer) ----------
+Business_Actor(Customer, "Customer")
+Business_Actor(RestaurantStaff, "RestaurantStaff")
+Business_Actor(DeliveryDriver, "DeliveryDriver")
+Business_Actor(Administrator, "Administrator")
+
+' ---------- Client tier ----------
+Grouping(ClientTier, "Client Tier (clients)") {
+  Application_Component(CustomerApp, "CustomerApp")
+  Application_Component(RestaurantDashboard, "RestaurantDashboard")
+  Application_Component(DriverApp, "DriverApp")
+  Application_Component(AdminPortal, "AdminPortal")
+}
+
+' ---------- Server / application tier ----------
+Grouping(ServerTier, "Server Tier (application tier)") {
+  Application_Component(APIGateway, "APIGateway")
+  Grouping(DomainServices, "Domain Services") {
+    Application_Component(UserService, "UserService")
+    Application_Component(MenuService, "MenuService")
+    Application_Component(OrderService, "OrderService")
+    Application_Component(PaymentService, "PaymentService")
+    Application_Component(DeliveryService, "DeliveryService")
+    Application_Component(TrackingService, "TrackingService")
+    Application_Component(InventoryService, "InventoryService")
+    Application_Component(NotificationService, "NotificationService")
+  }
+}
+
+' ---------- External services ----------
+Grouping(ExternalServices, "External Services") {
+  Application_Component(PaymentGatewayProvider, "PaymentGatewayProvider")
+  Application_Component(MapsRoutingProvider, "MapsRoutingProvider")
+  Application_Component(PushNotificationProvider, "PushNotificationProvider")
+}
+
+' ---------- Serving relationships ----------
+Rel_Serving(CustomerApp, Customer, "")
+Rel_Serving(RestaurantDashboard, RestaurantStaff, "")
+Rel_Serving(DriverApp, DeliveryDriver, "")
+Rel_Serving(AdminPortal, Administrator, "")
+
+Rel_Serving(APIGateway, CustomerApp, "")
+Rel_Serving(APIGateway, RestaurantDashboard, "")
+Rel_Serving(APIGateway, DriverApp, "")
+Rel_Serving(APIGateway, AdminPortal, "")
+
+Rel_Serving(UserService, APIGateway, "")
+Rel_Serving(MenuService, APIGateway, "")
+Rel_Serving(OrderService, APIGateway, "")
+Rel_Serving(PaymentService, APIGateway, "")
+Rel_Serving(DeliveryService, APIGateway, "")
+Rel_Serving(TrackingService, APIGateway, "")
+Rel_Serving(InventoryService, APIGateway, "")
+Rel_Serving(NotificationService, APIGateway, "")
+
+Rel_Serving(PaymentGatewayProvider, PaymentService, "")
+Rel_Serving(MapsRoutingProvider, DeliveryService, "")
+Rel_Serving(MapsRoutingProvider, TrackingService, "")
+Rel_Serving(PushNotificationProvider, NotificationService, "")
+
+
+note as N1
+Fig. 1 - Abstract/fundamental pattern:
+client-server (layered) architecture.
+Solid arrows (serving): the source
+provides services to the target.
+The coordination between the domain
+services is not specified at this level;
+it is refined in Fig. 2.
+end note
+@enduml

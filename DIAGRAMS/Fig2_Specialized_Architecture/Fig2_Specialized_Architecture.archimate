@@ -21,7 +21,7 @@
     <element xsi:type="archimate:ApplicationComponent" name="InventoryService" id="id-59cadfdcc9de4529ac7f6e48d40c2a32"/>
     <element xsi:type="archimate:ApplicationComponent" name="MenuService" id="id-27092621eeb3489fa1fc7d4f3353de99"/>
     <element xsi:type="archimate:ApplicationComponent" name="UserService" id="id-0343824902d441459b69651ab04bab94"/>
-    <element xsi:type="archimate:ApplicationComponent" name="EventBroker" id="id-24c3fe9b45144868bf44afcf5567522f"><documentation>Publish-subscribe message broker. Modelled as a connector (CON-01) in Acme, see decision D-04.</documentation></element>
+    <element xsi:type="archimate:ApplicationComponent" name="EventBroker" id="id-24c3fe9b45144868bf44afcf5567522f"><documentation>Publish-subscribe message broker. Modelled as the component BrokerT in Acme (Listing 1), see decision D-04.</documentation></element>
     <element xsi:type="archimate:ApplicationComponent" name="PaymentGatewayProvider" id="id-8a2cf559ac804fa5ae06929879e6024b"/>
     <element xsi:type="archimate:ApplicationComponent" name="PushNotificationProvider" id="id-b3481a33786c40269fcabfcfab23d75e"/>
     <element xsi:type="archimate:ApplicationComponent" name="MapsRoutingProvider" id="id-46d8ca12133844fe9902c337edbc2fcb"/>

@@ -9,13 +9,26 @@ Each member updates **only their own rows**. Myriam may update any row.
 
 | # | Name | Student ID | Role | Workload share |
 |---|---|---|---|---|
-| 1 | Myriam Hamam | 2023-07863 | Team Leader: coordination, architecture oversight, integration, final review | 34% |
-| 2 | Zeyad Mohamed Samir | 2023-02809 | Requirements, fundamental architecture, ADL, scenario view | 34% |
+| 1 | Myriam Hamam | 2023/07863 | Team Leader: coordination, architecture oversight, integration, final review | 34% |
+| 2 | Zeyad Mohamed Samir | 2023/02809 | Requirements, fundamental architecture, ADL, scenario view | 34% |
 | 3 | Ahmed Emam Mohamed Gad | 2022/10493 | UML views, references, formatting | 32% |
 
 Shares are estimates (Myriam 47, Zeyad 46, Ahmed 44 effort units). They include the presentation and discussion work and were recalculated after Zayd Ali Mohamed Mokhtar left the project. We review them after Stage 2, because Zeyad carries the heaviest stage.
 
-## How we work: 4 stages, one active member at a time
+## ⏰ Deadline: discussion on Wednesday 23/12/2026, 12:00–12:20, Room 319
+
+| By | Who | Deliver (pushed to GitHub) |
+|---|---|---|
+| **Thu 17/12** | Zeyad | Requirements.md (FRs + NFRs), Fig. 1, Fig. 7, SmartFood.acme, his report sections, ArchiMate Requirements Realization view (2.10) |
+| **Sat 19/12** | Ahmed | Figs. 3–6 (source + PNG), IV.A–D text, verified references, formatting pass |
+| **Sun 20/12** | Zeyad + Ahmed | Slide content for their parts (see `PRESENTATION/Discussion_Checklist.md`) |
+| **Mon 21/12** | Myriam | Abstract, Section V, consistency check, final deck |
+| **Tue 22/12** | All | Full timed rehearsal; Myriam prints the report + the evaluation paper |
+| **Wed 23/12, 11:50** | All | In Room 319, semi-formal, with both printed documents |
+
+Ahmed may **start his diagrams now** (in parallel with Zeyad): all names, events, classes, nodes and the main order flow are already in `Architecture_Catalog.md` v1.0. Only the `.docx` is edited one person at a time: Zeyad until his deadline, then Ahmed.
+
+## How we work: stages
 
 | Stage | Owner | What happens | Done when |
 |---|---|---|---|
@@ -39,29 +52,30 @@ Locations: `R` = `REPORT/Final_Report.docx` (section named in brackets).
 | 1.1 | Create GitHub repo, push this structure, add Zeyad and Ahmed as collaborators | GitHub | – | Completed |
 | 1.2 | Decide D-01 to D-08 and the open questions | `PROJECT/Architecture_Decisions.md` | – | In Review |
 | 1.3 | Fill and freeze the Architecture Catalog (v1.0) | `PROJECT/Architecture_Catalog.md` | 1.2 | In Review |
-| 1.4 | Title block: names, IDs, submission date | R [Title block] | – | In Progress (submission date missing) |
+| 1.4 | Title block: names, IDs, submission date | R [Title block] | – | Completed |
 
 ### Stage 2 – Zeyad
 
 | # | Deliverable | Location | Depends on | Status |
 |---|---|---|---|---|
-| 2.1 | I. Project Objective (1–2 sentences) | R [I] | 1.3 | Not Started |
-| 2.2 | II.A Functional Requirements (target 10, FR-1 style) | `PROJECT/Requirements.md` → R [II.A] | – | Not Started |
-| 2.3 | II.B At least 5 measurable NFRs with Quality Attributes (Table I) | `PROJECT/Requirements.md` → R [II.B] | 2.2 | Not Started |
-| 2.4 | III.A.1 Fundamental Architecture: text + **Fig. 1** (ArchiMate) | `DIAGRAMS/Fig1_Fundamental_Architecture/` + R [III.A.1] | 1.2 (D-01), 1.3, 2.2 | Not Started |
-| 2.5 | III.A.3.1 ADL description (Acme concepts, syntax, elements; Week 9) | R [III.A.3.1] | 1.2 (D-03) | Not Started |
-| 2.6 | III.A.3.2 Justification for ADL selection | R [III.A.3.2] | 2.5, 2.3 | Not Started |
-| 2.7 | III.A.3.3 System architecture in Acme (Listing 1) | `ADL/SmartFood.acme` + R [III.A.3.3] | 1.3, 2.5 | Not Started |
-| 2.8 | IV.E Scenario View: text + **Fig. 7** (UML use case) | `DIAGRAMS/Fig7_Scenario_View/` + R [IV.E] | 2.2, 1.3 | Not Started |
-| 2.9 | Slide content: Project Overview + Requirements | `PRESENTATION/Slides/` | 2.2, 2.3, 2.4 | Not Started |
+| 2.1 | I. Project Objective (1–2 sentences) | R [I] | 1.3 | In Review |
+| 2.2 | II.A Functional Requirements (target 10, FR-1 style) | `PROJECT/Requirements.md` → R [II.A] | – | In Review |
+| 2.3 | II.B At least 5 measurable NFRs with Quality Attributes (Table I) | `PROJECT/Requirements.md` → R [II.B] | 2.2 | In Review |
+| 2.4 | III.A.1 Fundamental Architecture: text + **Fig. 1** (ArchiMate) | `DIAGRAMS/Fig1_Fundamental_Architecture/` (.puml + .png) + R [III.A.1] | 1.2 (D-01), 1.3, 2.2 | In Review |
+| 2.5 | III.A.3.1 ADL description (Acme concepts, syntax, elements; Week 9) | R [III.A.3.1] | 1.2 (D-03) | In Review |
+| 2.6 | III.A.3.2 Justification for ADL selection | R [III.A.3.2] | 2.5, 2.3 | In Review |
+| 2.7 | III.A.3.3 System architecture in Acme (Listing 1) | `ADL/SmartFood.acme` + R [III.A.3.3] | 1.3, 2.5 | In Review |
+| 2.8 | IV.E Scenario View: text + **Fig. 7** (UML use case) | `DIAGRAMS/Fig7_Scenario_View/` + R [IV.E] | 2.2, 1.3 | In Review |
+| 2.9 | Slide content: Project Overview + Requirements (Slide A still needs the problem statement) | `PRESENTATION/Slides/Zeyad_Slide_Content.md` | 2.2, 2.3, 2.4 | In Review |
+| 2.10 | **ArchiMate Requirements Realization view** for the slides: each FR/NFR as a Requirement element, realised by the catalog components (the instructor wants ArchiMate figures that support the requirements) | `PRESENTATION/Slides/` (add it as a second view in the Fig. 1 Archi model) | 2.2, 2.3 | Not Started |
 
 ### Stage 3 – Ahmed
 
 | # | Deliverable | Location | Depends on | Status |
 |---|---|---|---|---|
-| 3.1 | IV.A Logical View: text + **Fig. 3** (UML class diagram) | `DIAGRAMS/Fig3_Logical_View/` + R [IV.A] | 1.3 | Not Started |
-| 3.2 | IV.B Process View: text + **Fig. 4** (UML sequence, critical use case) | `DIAGRAMS/Fig4_Process_View/` + R [IV.B] | 2.2, 2.7 | Not Started |
-| 3.3 | IV.D Development View: text + **Fig. 6** (UML component diagram) | `DIAGRAMS/Fig6_Development_View/` + R [IV.D] | 2.7 | Not Started |
+| 3.1 | IV.A Logical View: text + **Fig. 3** (UML class diagram) | `DIAGRAMS/Fig3_Logical_View/` + R [IV.A] | 1.3 (start now) | Not Started |
+| 3.2 | IV.B Process View: text + **Fig. 4** (UML sequence, critical use case) | `DIAGRAMS/Fig4_Process_View/` + R [IV.B] | 1.3: use the catalog's "Main order flow" (start now) | Not Started |
+| 3.3 | IV.D Development View: text + **Fig. 6** (UML component diagram) | `DIAGRAMS/Fig6_Development_View/` + R [IV.D] | 1.3 (start now) | Not Started |
 | 3.4 | IV.C Deployment View: text + **Fig. 5** (UML deployment) | `DIAGRAMS/Fig5_Deployment_View/` + R [IV.C] | 3.3 | Not Started |
 | 3.5 | References: collect, verify, IEEE format | `REFERENCES/References.md` → R [References] | – (can start any time) | Not Started |
 | 3.6 | Captions and IEEE formatting pass over all finished sections | R (whole file) | 3.1–3.4 | Not Started |

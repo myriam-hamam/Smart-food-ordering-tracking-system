@@ -1,14 +1,224 @@
-// Listing 1 - Smart Food Ordering & Tracking System in Acme
-// Owner: Zeyad Mohamed Samir   Reviewer: Ahmed Emam Mohamed Gad   (task 2.7)
-// Report section: III.A.3.3   Syntax reference: Week 9 lecture, Acme examples
-// Depends on: decision D-03 approved (Acme) and catalog v1.0 frozen
-//
-// TODO (use ONLY names from PROJECT/Architecture_Catalog.md):
-//   1. Global types: Property Types, Connector Types with Roles (e.g. event/pub-sub, call)
-//   2. System SmartFood = { ... }
-//        - Components with Ports
-//        - Connectors with Roles (the event broker is a connector, see D-04)
-//        - Attachments (port to role): the configuration
-//   3. Properties that link to NFR IDs, only for approved NFRs
-//
-// If D-03 picks another ADL, rename this file and tell Myriam.
+// ===========================================================================
+//  ADL/SmartFood.acme  (Listing 1, report Section III.A.3.3) - Owner: Zeyad Mohamed Samir
+//  Acme description of the Smart Food Ordering & Tracking System
+//  (event-driven architecture of Fig. 2). Names follow Architecture_Catalog.md.
+// ===========================================================================
+
+Family EventDrivenFam = {
+
+  Property Type EventSetT = Set { string };
+
+  // ---- component types ----------------------------------------------------
+  Component Type ClientAppT = {
+    Ports { request; };
+    Property userRole : string;
+  };
+  Component Type GatewayT = {
+    Ports { clientPort; servicePort; };
+    Property pushesUpdates : boolean = true;
+  };
+  Component Type RequestServiceT = { // request-driven only
+    Ports { api; };
+  };
+  Component Type EventServiceT = { // event producer and/or consumer
+    Ports { api; publish; subscribe; };
+    Property publishes : EventSetT;
+    Property subscribesTo : EventSetT;
+  };
+  Component Type BrokerT = {
+    Ports { publishIn; deliverOut; };
+    Property style : string = "publish-subscribe";
+  };
+  Component Type ExternalProviderT = {
+    Ports { provide; };
+  };
+
+  // ---- connector types ----------------------------------------------------
+  Connector Type RequestResponseT = {
+    Roles { caller; callee; };
+    Property synchronous : boolean = true;
+  };
+  Connector Type EventPublishT = {
+    Roles { publisher; channel; };
+    Property synchronous : boolean = false;
+  };
+  Connector Type EventDeliveryT = {
+    Roles { channel; subscriber; };
+    Property synchronous : boolean = false;
+  };
+  Connector Type ExternalCallT = {
+    Roles { caller; provider; };
+  };
+
+  // ---- design rules -------------------------------------------------------
+  Invariant forall c : component in self.COMPONENTS | size(c.PORTS) >= 1;
+  Invariant forall k : connector in self.CONNECTORS | size(k.ROLES) == 2;
+  Invariant forall s : EventServiceT in self.COMPONENTS |
+              size(s.publishes) > 0 or size(s.subscribesTo) > 0;
+}
+
+System SmartFoodOrderingSystem : EventDrivenFam = {
+
+  // ---- client applications --------------------------------------------------
+  Component CustomerApp : ClientAppT = new ClientAppT extended with {
+    Property userRole = "Customer"; };
+  Component RestaurantDashboard : ClientAppT = new ClientAppT extended with {
+    Property userRole = "RestaurantStaff"; };
+  Component DriverApp : ClientAppT = new ClientAppT extended with {
+    Property userRole = "DeliveryDriver"; };
+  Component AdminPortal : ClientAppT = new ClientAppT extended with {
+    Property userRole = "Administrator"; };
+
+  // ---- gateway and broker ---------------------------------------------------
+  Component APIGateway : GatewayT = new GatewayT;
+  Component EventBroker : BrokerT = new BrokerT;
+
+  // ---- domain services ------------------------------------------------------
+  Component UserService : RequestServiceT = new RequestServiceT;
+
+  Component OrderService : EventServiceT = new EventServiceT extended with {
+    Property publishes = { "OrderPlaced", "OrderAccepted", "OrderRejected", "OrderReady",
+                           "OrderCancelled" };
+    Property subscribesTo = { "PaymentConfirmed", "PaymentFailed", "DriverAssigned",
+                              "OrderPickedUp", "OrderDelivered" };
+  };
+  Component PaymentService : EventServiceT = new EventServiceT extended with {
+    Port external;
+    Property publishes = { "PaymentConfirmed", "PaymentFailed" };
+    Property subscribesTo = { "OrderPlaced", "OrderCancelled" };
+  };
+  Component DeliveryService : EventServiceT = new EventServiceT extended with {
+    Port external;
+    Property publishes = { "DriverAssigned", "OrderPickedUp", "OrderDelivered" };
+    Property subscribesTo = { "OrderAccepted", "OrderReady", "OrderCancelled",
+                              "DriverLocationUpdated" };
+  };
+  Component TrackingService : EventServiceT = new EventServiceT extended with {
+    Port external;
+    Property publishes = { "DriverLocationUpdated" };
+    Property subscribesTo = { "DriverAssigned", "OrderPickedUp", "OrderDelivered" };
+  };
+  Component InventoryService : EventServiceT = new EventServiceT extended with {
+    Property publishes = { "LowStockDetected" };
+    Property subscribesTo = { "OrderAccepted", "OrderCancelled" };
+  };
+  Component MenuService : EventServiceT = new EventServiceT extended with {
+    Property publishes = { };
+    Property subscribesTo = { "LowStockDetected" };
+  };
+  Component NotificationService : EventServiceT = new EventServiceT extended with {
+    Port external;
+    Property publishes = { };
+    Property subscribesTo = { "PaymentFailed", "OrderAccepted", "OrderRejected", "OrderReady",
+                              "DriverAssigned", "OrderPickedUp", "OrderDelivered",
+                              "LowStockDetected" };
+  };
+
+  // ---- external providers ---------------------------------------------------
+  Component PaymentGatewayProvider : ExternalProviderT = new ExternalProviderT;
+  Component MapsRoutingProvider : ExternalProviderT = new ExternalProviderT;
+  Component PushNotificationProvider: ExternalProviderT = new ExternalProviderT;
+
+  // ---- connectors: synchronous request-response -----------------------------
+  Connector http_CustomerApp : RequestResponseT = new RequestResponseT;
+  Connector http_RestaurantDashboard : RequestResponseT = new RequestResponseT;
+  Connector http_DriverApp : RequestResponseT = new RequestResponseT;
+  Connector http_AdminPortal : RequestResponseT = new RequestResponseT;
+  Connector route_UserService : RequestResponseT = new RequestResponseT;
+  Connector route_OrderService : RequestResponseT = new RequestResponseT;
+  Connector route_PaymentService : RequestResponseT = new RequestResponseT;
+  Connector route_DeliveryService : RequestResponseT = new RequestResponseT;
+  Connector route_TrackingService : RequestResponseT = new RequestResponseT;
+  Connector route_InventoryService : RequestResponseT = new RequestResponseT;
+  Connector route_MenuService : RequestResponseT = new RequestResponseT;
+  Connector route_NotificationService : RequestResponseT = new RequestResponseT;
+
+  // ---- connectors: asynchronous publish-subscribe ---------------------------
+  Connector pub_OrderService : EventPublishT = new EventPublishT;
+  Connector pub_PaymentService : EventPublishT = new EventPublishT;
+  Connector pub_DeliveryService : EventPublishT = new EventPublishT;
+  Connector pub_TrackingService : EventPublishT = new EventPublishT;
+  Connector pub_InventoryService : EventPublishT = new EventPublishT;
+  Connector sub_OrderService : EventDeliveryT = new EventDeliveryT;
+  Connector sub_PaymentService : EventDeliveryT = new EventDeliveryT;
+  Connector sub_DeliveryService : EventDeliveryT = new EventDeliveryT;
+  Connector sub_TrackingService : EventDeliveryT = new EventDeliveryT;
+  Connector sub_InventoryService : EventDeliveryT = new EventDeliveryT;
+  Connector sub_MenuService : EventDeliveryT = new EventDeliveryT;
+  Connector sub_NotificationService : EventDeliveryT = new EventDeliveryT;
+
+  // ---- connectors: external providers ---------------------------------------
+  Connector ext_Payment : ExternalCallT = new ExternalCallT;
+  Connector ext_MapsDelivery : ExternalCallT = new ExternalCallT;
+  Connector ext_MapsTracking : ExternalCallT = new ExternalCallT;
+  Connector ext_Push : ExternalCallT = new ExternalCallT;
+
+  // ---- attachments (configuration) ------------------------------------------
+  Attachments {
+    // clients -> APIGateway
+    CustomerApp.request to http_CustomerApp.caller;
+    http_CustomerApp.callee to APIGateway.clientPort;
+    RestaurantDashboard.request to http_RestaurantDashboard.caller;
+    http_RestaurantDashboard.callee to APIGateway.clientPort;
+    DriverApp.request to http_DriverApp.caller;
+    http_DriverApp.callee to APIGateway.clientPort;
+    AdminPortal.request to http_AdminPortal.caller;
+    http_AdminPortal.callee to APIGateway.clientPort;
+
+    // APIGateway -> domain services
+    APIGateway.servicePort to route_UserService.caller;
+    route_UserService.callee to UserService.api;
+    APIGateway.servicePort to route_OrderService.caller;
+    route_OrderService.callee to OrderService.api;
+    APIGateway.servicePort to route_PaymentService.caller;
+    route_PaymentService.callee to PaymentService.api;
+    APIGateway.servicePort to route_DeliveryService.caller;
+    route_DeliveryService.callee to DeliveryService.api;
+    APIGateway.servicePort to route_TrackingService.caller;
+    route_TrackingService.callee to TrackingService.api;
+    APIGateway.servicePort to route_InventoryService.caller;
+    route_InventoryService.callee to InventoryService.api;
+    APIGateway.servicePort to route_MenuService.caller;
+    route_MenuService.callee to MenuService.api;
+    APIGateway.servicePort to route_NotificationService.caller;
+    route_NotificationService.callee to NotificationService.api;
+
+    // publishers -> EventBroker
+    OrderService.publish to pub_OrderService.publisher;
+    pub_OrderService.channel to EventBroker.publishIn;
+    PaymentService.publish to pub_PaymentService.publisher;
+    pub_PaymentService.channel to EventBroker.publishIn;
+    DeliveryService.publish to pub_DeliveryService.publisher;
+    pub_DeliveryService.channel to EventBroker.publishIn;
+    TrackingService.publish to pub_TrackingService.publisher;
+    pub_TrackingService.channel to EventBroker.publishIn;
+    InventoryService.publish to pub_InventoryService.publisher;
+    pub_InventoryService.channel to EventBroker.publishIn;
+
+    // EventBroker -> subscribers
+    EventBroker.deliverOut to sub_OrderService.channel;
+    sub_OrderService.subscriber to OrderService.subscribe;
+    EventBroker.deliverOut to sub_PaymentService.channel;
+    sub_PaymentService.subscriber to PaymentService.subscribe;
+    EventBroker.deliverOut to sub_DeliveryService.channel;
+    sub_DeliveryService.subscriber to DeliveryService.subscribe;
+    EventBroker.deliverOut to sub_TrackingService.channel;
+    sub_TrackingService.subscriber to TrackingService.subscribe;
+    EventBroker.deliverOut to sub_InventoryService.channel;
+    sub_InventoryService.subscriber to InventoryService.subscribe;
+    EventBroker.deliverOut to sub_MenuService.channel;
+    sub_MenuService.subscriber to MenuService.subscribe;
+    EventBroker.deliverOut to sub_NotificationService.channel;
+    sub_NotificationService.subscriber to NotificationService.subscribe;
+
+    // services -> external providers
+    PaymentService.external to ext_Payment.caller;
+    ext_Payment.provider to PaymentGatewayProvider.provide;
+    DeliveryService.external to ext_MapsDelivery.caller;
+    ext_MapsDelivery.provider to MapsRoutingProvider.provide;
+    TrackingService.external to ext_MapsTracking.caller;
+    ext_MapsTracking.provider to MapsRoutingProvider.provide;
+    NotificationService.external to ext_Push.caller;
+    ext_Push.provider to PushNotificationProvider.provide;
+  }
+}

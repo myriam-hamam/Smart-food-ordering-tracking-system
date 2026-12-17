@@ -12,7 +12,7 @@ Status values: PROPOSED / APPROVED / CHANGED / REJECTED.
 | D-01 | Fundamental pattern (Fig. 1) | Client-server, multi-tier: client tier (4 apps) → APIGateway → application tier (domain services) → data tier + external services | APPROVED |
 | D-02 | Specialized pattern (Fig. 2) | **Event-Driven Architecture** (publish-subscribe through EventBroker), compared against **request-driven Microservices** | APPROVED |
 | D-03 | ADL (Listing 1) | **Acme** | APPROVED |
-| D-04 | Event broker representation | Acme **connector** CON-01; ArchiMate application component; UML component + node | APPROVED |
+| D-04 | Event broker representation | Acme **component** `BrokerT`, reached through separate publish and delivery connectors (`EventPublishT`, `EventDeliveryT`); ArchiMate application component; UML component + node | CHANGED |
 | D-05 | "Final Selected Architecture" for Section IV | Fig. 2 (EDA) is the basis for all UML views | APPROVED |
 | D-06 | Number of UML views | All five (IV.A–E, Figs. 3–7) | APPROVED |
 | D-07 | ID style | FR-1 / NFR-1; padded IDs for catalog elements (CMP-01) | APPROVED |
@@ -31,9 +31,9 @@ Status values: PROPOSED / APPROVED / CHANGED / REJECTED.
 
 Accepted trade-offs: eventual consistency; harder end-to-end debugging, which needs correlation IDs; and the broker becomes critical infrastructure, so it is replicated (NOD-06). The comparison with Microservices is in report Section III.A.2, Table III.
 
-**D-03, Acme.** Week 9 presents Acme as a general-purpose ADL with first-class **components, connectors, ports, roles, attachments and properties**, plus a type system. That fits a system whose key element is a connector (the broker). Properties can attach quality concerns, for example connector protocol or delivery guarantees. Wright adds formal behaviour, but the course flags its high learning curve. Darwin has no explicit connectors. AADL targets embedded/real-time hardware. xADL depends heavily on tools.
+**D-03, Acme.** Week 9 presents Acme as a general-purpose ADL with first-class **components, connectors, ports, roles, attachments and properties**, plus a type system. That fits a system whose key feature is how its parts interact: synchronous calls, asynchronous events and external calls each become their own connector type. Properties can attach quality concerns, for example connector protocol or delivery guarantees. Wright adds formal behaviour, but the course flags its high learning curve. Darwin has no explicit connectors. AADL targets embedded/real-time hardware. xADL depends heavily on tools.
 
-**D-04.** In EDA the broker *is* the interaction mechanism, so Acme models it as a connector. ArchiMate has no connector concept, so it is an application component there.
+**D-04, changed (17/12).** We first planned the broker as an Acme connector. Zeyad's ADL models it as a component with two kinds of connectors around it: one for publishing and one for delivery. This is equally valid in Acme, it gives the broker visible ports (`publishIn`, `deliverOut`), and it matches Fig. 2, where the broker is also a box. We kept his model rather than rewriting the ADL.
 
 **D-05 / D-06.** The template says the views come from the final selected architecture and lists five views with five figures. We do all five to avoid losing marks.
 
@@ -59,10 +59,10 @@ Accepted trade-offs: eventual consistency; harder end-to-end debugging, which ne
 | Q3 | Where to compare the two patterns | Inside III.A.2 (Table III) |
 | Q4 | ADL has no figure number | "Listing 1" |
 | Q6 | ArchiMate vs UML relationship | Consistency through this catalog's notation mapping |
-| Q11 | ArchiMate as main tool in the presentation | Figs. 1–2 are the main slides; UML views as supporting |
+| Q11 | ArchiMate as main tool in the presentation | Figs. 1–2 + an ArchiMate Requirements Realization view (task 2.10) are the main slides; UML views as supporting |
 | Q5 | Page limit, report format, tools | **Open: ask the instructor** |
-| Q7 | Submission date | **Open: Myriam** |
-| Q8 | Discussion date, time, place, time limit | **Open: Myriam** |
-| Q9 | Print the blank template or the completed report? | **Open: assume the completed report** |
-| Q10 | Evaluation paper form not received | **Open: add when received** |
-| Q12 | Slide count and speaking roles | **Open: ask the instructor** |
+| Q7 | Submission date | 23/12/2026, the discussion day (no separate submission date given) |
+| Q8 | Discussion date, time, place, time limit | Wed 23/12/2026, Room 319, 12:00–12:20 (arrive by 11:50) |
+| Q9 | Print the blank template or the completed report? | The completed report in the template format (email: "Print the project template") |
+| Q10 | Evaluation paper form | Attached to the instructor's email of 13/12: **Myriam to add it to PRESENTATION/** |
+| Q12 | Slide count and speaking roles | 20-minute slot → about 10–12 slides; each member presents their own part |

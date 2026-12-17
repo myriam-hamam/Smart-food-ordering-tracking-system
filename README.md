@@ -1,6 +1,8 @@
 # SWE411 – Smart Food Ordering & Tracking System
 
 Team project for **SWE411 Principles of Software Architecture** (MIU).
+
+**Discussion: Wednesday 23/12/2026, 12:00–12:20, Room 319. Arrive by 11:50.** Details: `PRESENTATION/Discussion_Checklist.md`.
 This repository holds everything needed for the report, the diagrams, the ADL listing and the discussion presentation.
 
 ## The project
@@ -42,7 +44,7 @@ SWE411-Smart-Food/
 ├── ADL/
 │   └── SmartFood.acme            ← Acme listing (Zeyad)
 ├── REPORT/
-│   └── Final_Report.docx         ← the report, already split into template sections
+│   └── Final_Report.docx         ← the report in the official template format (this is what we print)
 ├── PRESENTATION/
 │   ├── Slides/                   ← the PowerPoint deck and its PDF backup
 │   └── Discussion_Checklist.md   ← discussion-day preparation
@@ -59,7 +61,7 @@ SWE411-Smart-Food/
 | Name a component, event, actor… | `PROJECT/Architecture_Catalog.md` (always use these exact names) |
 | Save a diagram | `DIAGRAMS/FigN_…/` (see the rules below) |
 | Write the ADL | `ADL/SmartFood.acme` |
-| Write my report section | `REPORT/Final_Report.docx`, in the section that carries my name |
+| Write my report section | `REPORT/Final_Report.docx`: replace the template instructions of your section (TEAM_TASKS.md says which) |
 | Add a source | `REFERENCES/References.md` |
 | Prepare for the discussion | `PRESENTATION/Discussion_Checklist.md` |
 

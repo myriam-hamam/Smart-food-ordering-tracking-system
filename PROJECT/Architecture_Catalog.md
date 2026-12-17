@@ -1,6 +1,6 @@
 # Architecture Catalog
 
-**Owner:** Myriam Hamam · **Reviewer:** Zeyad Mohamed Samir · **Version:** v1.0 (frozen)
+**Owner:** Myriam Hamam · **Reviewer:** Zeyad Mohamed Samir · **Version:** v1.1 (frozen)
 
 The single list of names and IDs used in **every** diagram, the Acme listing and the report.
 Use the **Name** column exactly as written. If you need a new element or a rename, ask Myriam. She updates this file, bumps the version and tells the group.
@@ -22,9 +22,9 @@ Components and connectors: PascalCase (`OrderService`). Ports and operations: ca
 | Element | ArchiMate (Figs. 1–2) | Acme (Listing 1) | UML (Figs. 3–7) |
 |---|---|---|---|
 | Component | Application Component | Component | Component (Fig. 6), artifact on a node (Fig. 5), lifeline (Fig. 4) |
-| EventBroker | Application Component | **Connector** (roles `publisher`, `subscriber`) | Component + node |
+| EventBroker | Application Component | **Component** `BrokerT` (ports `publishIn`, `deliverOut`), reached through `EventPublishT` / `EventDeliveryT` connectors (D-04) | Component + node |
 | Interface | Application Interface | Port | Provided / required interface |
-| Domain event | Application Event | Property on the EventBroker connector | Asynchronous message in Fig. 4 |
+| Domain event | Application Event | Value in the `publishes` / `subscribesTo` properties of each service | Asynchronous message in Fig. 4 |
 | Entity | Data Object | – | Class (Fig. 3) |
 | Actor | Business Actor | outside the system | Actor (Fig. 7) |
 
@@ -40,7 +40,7 @@ Components and connectors: PascalCase (`OrderService`). Ports and operations: ca
 | ACT-04 | Administrator | Manages restaurants, users and platform settings | Figs. 1, 2, 7 |
 | ACT-05 | PaymentGatewayProvider | External payment processor (see A2) | Figs. 1, 2, 5, 7 |
 | ACT-06 | MapsRoutingProvider | External maps, geocoding and route service (see A3) | Figs. 1, 2, 5, 7 |
-| ACT-07 | PushNotificationProvider | External push / SMS delivery to devices | Figs. 1, 2, 5 |
+| ACT-07 | PushNotificationProvider | External push / SMS delivery to devices | Figs. 1, 2, 5, 7 |
 
 ACT-05 to ACT-07 are external systems. In ArchiMate they are drawn as Application Components inside the "External Services" group. In UML they are actors (Fig. 7) or external nodes (Fig. 5).
 
@@ -62,26 +62,29 @@ ACT-05 to ACT-07 are external systems. In ArchiMate they are drawn as Applicatio
 | CMP-12 | NotificationService | Push / in-app notifications to all actors | Consumer | All |
 | CMP-13 | InventoryService | Stock levels, low-stock alerts, demand forecasting | Producer + consumer | All |
 
-## Connectors
+## Connectors (Acme connector types, Listing 1)
 
 | ID | Name | Type | Roles | Used in |
 |---|---|---|---|---|
-| CON-01 | EventBroker | Asynchronous publish-subscribe channel (topics = events EVT-01..12) | `publisher`, `subscriber` | Figs. 2, 4, 5, 6; Listing 1 |
-| CON-02 | RestCall | Synchronous request-response (HTTPS/JSON) | `caller`, `callee` | Listing 1; Figs. 4, 6 |
-| CON-03 | RealtimeChannel | Server-to-client push (WebSocket) through APIGateway | `pusher`, `listener` | Listing 1; Figs. 4, 6 |
+| CON-01 | RequestResponseT | Synchronous request-response (client → APIGateway → service) | `caller`, `callee` | Listing 1; Figs. 4, 6 |
+| CON-02 | EventPublishT | Asynchronous: service publishes to EventBroker | `publisher`, `channel` | Listing 1; Figs. 2, 4, 6 |
+| CON-03 | EventDeliveryT | Asynchronous: EventBroker delivers to a subscribed service | `channel`, `subscriber` | Listing 1; Figs. 2, 4, 6 |
+| CON-04 | ExternalCallT | Service calls an external provider | `caller`, `provider` | Listing 1; Figs. 1, 2, 5 |
 
-## Interfaces / ports
+Real-time push to the clients (WebSocket) is a capability of APIGateway (`pushesUpdates = true` in Listing 1), not a separate connector.
 
-| ID | Name | Provided by | Used by |
+## Interfaces / ports (Acme port names, Listing 1)
+
+| ID | Port | On component(s) | Attached to |
 |---|---|---|---|
-| INT-01 | clientApi | APIGateway | CustomerApp, RestaurantDashboard, DriverApp, AdminPortal |
-| INT-02 | realtimeUpdates | APIGateway | CustomerApp, RestaurantDashboard, DriverApp |
-| INT-03 | serviceApi | Every domain service (CMP-06..13) | APIGateway |
-| INT-04 | publish | Event-producing services | EventBroker |
-| INT-05 | subscribe | Event-consuming services | EventBroker |
-| INT-06 | paymentApi | PaymentGatewayProvider | PaymentService |
-| INT-07 | routingApi | MapsRoutingProvider | DeliveryService, TrackingService |
-| INT-08 | pushApi | PushNotificationProvider | NotificationService |
+| INT-01 | `request` | CustomerApp, RestaurantDashboard, DriverApp, AdminPortal | RequestResponseT.caller |
+| INT-02 | `clientPort` | APIGateway | RequestResponseT.callee (from clients) |
+| INT-03 | `servicePort` | APIGateway | RequestResponseT.caller (to services) |
+| INT-04 | `api` | Every domain service | RequestResponseT.callee |
+| INT-05 | `publish` | OrderService, PaymentService, DeliveryService, TrackingService, InventoryService | EventPublishT.publisher |
+| INT-06 | `subscribe` | All event services except UserService | EventDeliveryT.subscriber |
+| INT-07 | `publishIn` / `deliverOut` | EventBroker | EventPublishT.channel / EventDeliveryT.channel |
+| INT-08 | `external` / `provide` | PaymentService, DeliveryService, TrackingService, NotificationService / the three providers | ExternalCallT.caller / .provider |
 
 ## Domain events (Table II in the report)
 
@@ -132,24 +135,30 @@ ACT-05 to ACT-07 are external systems. In ArchiMate they are drawn as Applicatio
 | NOD-07 | DatabaseServer | One schema per service (D-09) |
 | NOD-08 | ExternalProviders | PaymentGatewayProvider, MapsRoutingProvider, PushNotificationProvider |
 
-## Use cases (Fig. 7)
+## Use cases (Fig. 7, Zeyad)
 
-| ID | Name | Actor(s) |
-|---|---|---|
-| UC-01 | Register and Log In | Customer, RestaurantStaff, DeliveryDriver, Administrator |
-| UC-02 | Browse Restaurants and Menus | Customer |
-| UC-03 | Customize Order | Customer |
-| UC-04 | Place Order | Customer |
-| UC-05 | Pay for Order | Customer, PaymentGatewayProvider |
-| UC-06 | Track Order in Real Time | Customer, MapsRoutingProvider |
-| UC-07 | Manage Incoming Orders | RestaurantStaff |
-| UC-08 | Manage Menu and Inventory | RestaurantStaff |
-| UC-09 | View Inventory Forecast | RestaurantStaff |
-| UC-10 | Accept Delivery Job | DeliveryDriver |
-| UC-11 | Update Delivery Status and Location | DeliveryDriver, MapsRoutingProvider |
-| UC-12 | Manage Platform (restaurants, users) | Administrator |
+| ID | Name | Actor(s) | FR |
+|---|---|---|---|
+| UC-01 | Register / Log In | Customer, RestaurantStaff, DeliveryDriver, Administrator | FR-1 |
+| UC-02 | Browse Menu | Customer | FR-2 |
+| UC-03 | Place Order (incl. customizing items) | Customer | FR-3 |
+| UC-04 | Pay for Order («include» of UC-03) | PaymentGatewayProvider | FR-4 |
+| UC-05 | Track Order | Customer, MapsRoutingProvider | FR-9 |
+| UC-06 | Cancel Order | Customer | FR-11 |
+| UC-07 | Refund Payment («include» of UC-06) | PaymentGatewayProvider | FR-11 |
+| UC-08 | View Order History | Customer | FR-12 |
+| UC-09 | Accept / Reject Order | RestaurantStaff | FR-5 |
+| UC-10 | Mark Order Ready | RestaurantStaff | FR-5 |
+| UC-11 | Manage Menu | RestaurantStaff | FR-6 |
+| UC-12 | Manage Inventory (incl. demand forecast) | RestaurantStaff | FR-7 |
+| UC-13 | Accept Delivery (optimized route) | DeliveryDriver | FR-8 |
+| UC-14 | Update Delivery Status | DeliveryDriver | FR-8 |
+| UC-15 | Share Live Location («extend» of UC-14) | MapsRoutingProvider | FR-9 |
+| UC-16 | Receive Notifications | Customer, RestaurantStaff, DeliveryDriver, PushNotificationProvider | FR-10 |
+| UC-17 | Manage Accounts | Administrator | FR-13 |
+| UC-18 | Monitor Orders | Administrator | FR-13 |
 
-Zeyad maps each FR to at least one UC when writing the requirements.
+**Fig. 4 (Ahmed):** use these UC numbers. The critical scenario is UC-03 + UC-04 (Place and Pay for Order), followed by the event chain in "Main order flow" above.
 
 ## Version history
 
@@ -157,3 +166,4 @@ Zeyad maps each FR to at least one UC when writing the requirements.
 |---|---|---|
 | v0.0 | – | Empty catalog |
 | v1.0 | 2026-12-14 | Full catalog from the approved decisions and the project brief; frozen |
+| v1.1 | 2026-12-17 | Use cases replaced by Zeyad's 18 (Fig. 7); connectors and ports aligned with the Acme listing; D-04 changed (broker is an Acme component) |
