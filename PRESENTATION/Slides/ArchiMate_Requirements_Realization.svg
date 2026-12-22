@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="900" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<defs><marker id="real" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M1,1 L12,7 L1,13 z" fill="white" stroke="#000" stroke-width="1.2"/></marker></defs>
+<text x="40" y="44" font-size="18" font-weight="bold" fill="#333">Functional requirements (Section II.A)</text>
+<text x="640" y="44" font-size="18" font-weight="bold" fill="#333">Application components (Fig. 2)</text>
+<text x="1240" y="44" font-size="18" font-weight="bold" fill="#333">Non-functional requirements (Table I)</text>
+<path d="M640,102 L383,100" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,206 L383,160" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,206 L383,220" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,832 L383,220" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,311 L383,280" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,832 L383,340" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,206 L383,400" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,415 L383,460" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,519 L383,520" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,623 L383,580" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,728 L383,640" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,832 L383,700" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,311 L383,700" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,832 L383,760" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,102 L383,820" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M640,832 L383,820" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M1140,354 L1247,140" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M1140,354 L1247,224" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M1140,354 L1247,308" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M1140,354 L1247,392" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M1140,354 L1247,476" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M1140,354 L1247,560" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M1140,644 L1247,644" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M1140,728 L1247,728" stroke="#666" stroke-width="1.2" stroke-dasharray="7,4" fill="none" marker-end="url(#real)"/>
+<path d="M54,78 L390,78 L376,122 L40,122 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="106.0" font-size="16"><tspan font-weight="bold">FR-1</tspan>  Register &amp; log in</text>
+<path d="M54,138 L390,138 L376,182 L40,182 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="166.0" font-size="16"><tspan font-weight="bold">FR-2</tspan>  Browse &amp; search menus</text>
+<path d="M54,198 L390,198 L376,242 L40,242 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="226.0" font-size="16"><tspan font-weight="bold">FR-3</tspan>  Customize &amp; place order</text>
+<path d="M54,258 L390,258 L376,302 L40,302 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="286.0" font-size="16"><tspan font-weight="bold">FR-4</tspan>  Pay online</text>
+<path d="M54,318 L390,318 L376,362 L40,362 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="346.0" font-size="16"><tspan font-weight="bold">FR-5</tspan>  Accept / reject, mark ready</text>
+<path d="M54,378 L390,378 L376,422 L40,422 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="406.0" font-size="16"><tspan font-weight="bold">FR-6</tspan>  Manage menu</text>
+<path d="M54,438 L390,438 L376,482 L40,482 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="466.0" font-size="16"><tspan font-weight="bold">FR-7</tspan>  Stock, low-stock alerts, forecast</text>
+<path d="M54,498 L390,498 L376,542 L40,542 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="526.0" font-size="16"><tspan font-weight="bold">FR-8</tspan>  Assign driver, optimized route</text>
+<path d="M54,558 L390,558 L376,602 L40,602 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="586.0" font-size="16"><tspan font-weight="bold">FR-9</tspan>  Live tracking &amp; ETA</text>
+<path d="M54,618 L390,618 L376,662 L40,662 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="646.0" font-size="16"><tspan font-weight="bold">FR-10</tspan>  Push notifications</text>
+<path d="M54,678 L390,678 L376,722 L40,722 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="706.0" font-size="16"><tspan font-weight="bold">FR-11</tspan>  Cancel &amp; refund</text>
+<path d="M54,738 L390,738 L376,782 L40,782 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="766.0" font-size="16"><tspan font-weight="bold">FR-12</tspan>  Order history</text>
+<path d="M54,798 L390,798 L376,842 L40,842 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="62" y="826.0" font-size="16"><tspan font-weight="bold">FR-13</tspan>  Admin accounts &amp; monitoring</text>
+<path d="M1254,118 L1660,118 L1646,162 L1240,162 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="1262" y="146.0" font-size="16"><tspan font-weight="bold">NFR-1</tspan>  Checkout &lt; 2 s (95%)</text>
+<path d="M1254,202 L1660,202 L1646,246 L1240,246 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="1262" y="230.0" font-size="16"><tspan font-weight="bold">NFR-2</tspan>  Location on map ≤ 3 s</text>
+<path d="M1254,286 L1660,286 L1646,330 L1240,330 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="1262" y="314.0" font-size="16"><tspan font-weight="bold">NFR-3</tspan>  5× peak load, no downtime</text>
+<path d="M1254,370 L1660,370 L1646,414 L1240,414 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="1262" y="398.0" font-size="16"><tspan font-weight="bold">NFR-4</tspan>  99.9% availability</text>
+<path d="M1254,454 L1660,454 L1646,498 L1240,498 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="1262" y="482.0" font-size="16"><tspan font-weight="bold">NFR-5</tspan>  No event lost, recover &lt; 1 min</text>
+<path d="M1254,538 L1660,538 L1646,582 L1240,582 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="1262" y="566.0" font-size="16"><tspan font-weight="bold">NFR-7</tspan>  New consumers, producers unchanged</text>
+<path d="M1254,622 L1660,622 L1646,666 L1240,666 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="1262" y="650.0" font-size="16"><tspan font-weight="bold">NFR-6</tspan>  TLS 1.2+, hashing, roles</text>
+<path d="M1254,706 L1660,706 L1646,750 L1240,750 Z" fill="#CCCCFF" stroke="#000"/>
+<text x="1262" y="734.0" font-size="16"><tspan font-weight="bold">NFR-8</tspan>  Order in ≤ 5 steps</text>
+<rect x="640" y="78.0" width="210" height="48" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="833" y="83.0" width="11" height="14"/><rect x="830" y="86.0" width="6" height="3"/><rect x="830" y="91.0" width="6" height="3"/></g>
+<text x="738.0" y="108.0" font-size="16" text-anchor="middle">UserService</text>
+<rect x="640" y="182.28571428571428" width="210" height="48" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="833" y="187.28571428571428" width="11" height="14"/><rect x="830" y="190.28571428571428" width="6" height="3"/><rect x="830" y="195.28571428571428" width="6" height="3"/></g>
+<text x="738.0" y="212.28571428571428" font-size="16" text-anchor="middle">MenuService</text>
+<rect x="640" y="286.57142857142856" width="210" height="48" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="833" y="291.57142857142856" width="11" height="14"/><rect x="830" y="294.57142857142856" width="6" height="3"/><rect x="830" y="299.57142857142856" width="6" height="3"/></g>
+<text x="738.0" y="316.57142857142856" font-size="16" text-anchor="middle">PaymentService</text>
+<rect x="640" y="390.85714285714283" width="210" height="48" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="833" y="395.85714285714283" width="11" height="14"/><rect x="830" y="398.85714285714283" width="6" height="3"/><rect x="830" y="403.85714285714283" width="6" height="3"/></g>
+<text x="738.0" y="420.85714285714283" font-size="16" text-anchor="middle">InventoryService</text>
+<rect x="640" y="495.1428571428571" width="210" height="48" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="833" y="500.1428571428571" width="11" height="14"/><rect x="830" y="503.1428571428571" width="6" height="3"/><rect x="830" y="508.1428571428571" width="6" height="3"/></g>
+<text x="738.0" y="525.1428571428571" font-size="16" text-anchor="middle">DeliveryService</text>
+<rect x="640" y="599.4285714285713" width="210" height="48" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="833" y="604.4285714285713" width="11" height="14"/><rect x="830" y="607.4285714285713" width="6" height="3"/><rect x="830" y="612.4285714285713" width="6" height="3"/></g>
+<text x="738.0" y="629.4285714285713" font-size="16" text-anchor="middle">TrackingService</text>
+<rect x="640" y="703.7142857142857" width="210" height="48" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="833" y="708.7142857142857" width="11" height="14"/><rect x="830" y="711.7142857142857" width="6" height="3"/><rect x="830" y="716.7142857142857" width="6" height="3"/></g>
+<text x="738.0" y="733.7142857142857" font-size="16" text-anchor="middle">NotificationService</text>
+<rect x="640" y="808.0" width="210" height="48" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="833" y="813.0" width="11" height="14"/><rect x="830" y="816.0" width="6" height="3"/><rect x="830" y="821.0" width="6" height="3"/></g>
+<text x="738.0" y="838.0" font-size="16" text-anchor="middle">OrderService</text>
+<rect x="930" y="326.0" width="210" height="56" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="1123" y="331.0" width="11" height="14"/><rect x="1120" y="334.0" width="6" height="3"/><rect x="1120" y="339.0" width="6" height="3"/></g>
+<text x="1028.0" y="360.0" font-size="16" text-anchor="middle" font-weight="bold">EventBroker</text>
+<rect x="930" y="616" width="210" height="56" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="1123" y="621" width="11" height="14"/><rect x="1120" y="624" width="6" height="3"/><rect x="1120" y="629" width="6" height="3"/></g>
+<text x="1028.0" y="650.0" font-size="16" text-anchor="middle">APIGateway</text>
+<rect x="930" y="700" width="210" height="56" fill="#B5FFFF" stroke="#000"/>
+<g stroke="#000" fill="#B5FFFF"><rect x="1123" y="705" width="11" height="14"/><rect x="1120" y="708" width="6" height="3"/><rect x="1120" y="713" width="6" height="3"/></g>
+<text x="1028.0" y="734.0" font-size="16" text-anchor="middle">CustomerApp</text>
+<text x="40" y="884" font-size="14" fill="#555">ArchiMate realization relationships (dashed, hollow arrowhead): each component realizes the requirement it points to. Names as in Figs. 1, 2 and Listing 1.</text>
+</svg>

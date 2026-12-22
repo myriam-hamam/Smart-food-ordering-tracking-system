@@ -44,9 +44,10 @@ SWE411-Smart-Food/
 ├── ADL/
 │   └── SmartFood.acme            ← Acme listing (Zeyad)
 ├── REPORT/
-│   └── Final_Report.docx         ← the report in the official template format (this is what we print)
+│   ├── Final_Report.docx         ← the final report in the official template format
+│   └── Final_Report.pdf          ← the version to print
 ├── PRESENTATION/
-│   ├── Slides/                   ← the PowerPoint deck and its PDF backup
+│   ├── Slides/                   ← the PowerPoint deck + ArchiMate requirements view
 │   └── Discussion_Checklist.md   ← discussion-day preparation
 └── REFERENCES/
     └── References.md             ← sources (Ahmed)

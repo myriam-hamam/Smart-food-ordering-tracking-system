@@ -2,6 +2,8 @@
 
 **Owner:** Ahmed Emam Mohamed Gad · **Reviewer:** Myriam Hamam
 
+**Final list (in the report):** [1] Taylor et al. (cited in III.A.2, III.A.3) · [2] ISO/IEC/IEEE 42010 (V) · [3] IEEE 1016 (V) · [4] ISO/IEC/IEEE 29148 (II.A) · [5] OMG UML 2.5.1 (IV, V). Every reference is cited at least once.
+
 Rules: add a source only after checking it at its original location. No invented or unverified entries.
 Final list goes into the report in IEEE format, numbered in order of first citation.
 
